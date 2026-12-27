@@ -52,7 +52,7 @@ export default function TextArtifactDetail(props: ArtifactRendererProps): ReactE
     >
       <pre
         data-text-artifact-body=""
-        className="max-h-[75vh] overflow-auto whitespace-pre-wrap break-words font-mono text-sm leading-relaxed"
+        className="whitespace-pre-wrap break-words font-mono text-sm leading-relaxed"
       >
         {view.text}
       </pre>
