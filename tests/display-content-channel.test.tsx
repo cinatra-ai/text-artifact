@@ -54,6 +54,16 @@ function mountWatched(node: Parameters<typeof render>[0]): {
 }
 
 describe("the display draws the projected text", () => {
+  it("draws all 200 lines without a height cap or inner scroll", () => {
+    const text = Array.from({ length: 200 }, (_, i) => `line ${i + 1}`).join("\n");
+    const { container } = render(<TextArtifactDetail {...props(textContent(text))} />);
+    const body = container.querySelector("[data-text-artifact-body]");
+    expect(body?.textContent).toBe(text);
+    expect(body?.className).not.toMatch(/\bmax-h-|\boverflow-(?:[xy]-)?(?:auto|scroll)\b/);
+    expect(body?.classList).toContain("whitespace-pre-wrap");
+    expect(body?.classList).toContain("font-mono");
+  });
+
   it("puts the host-projected text in the DOM and asks the network for nothing", () => {
     const { container, calls } = mountWatched(<TextArtifactDetail {...props(textContent(DOCUMENT))} />);
     expect(calls).toBe(0);
